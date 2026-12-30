@@ -5,42 +5,72 @@ interface AvatarProps {
 
 function Avatar(props: AvatarProps) {
   return (
-    <div className='
-      avatar__container 
+    <div className="
       flex 
       flex-row
       items-center
       w-full
-      '>
+      group
+      ">
 
-      <div className='avatar__photo mr-20'>
-        <img
-          className='
-          rounded-full
-          hover:scale-x-110
-          hover:scale-y-110
-          animation-delay: 999s;
-          hover:animate-
-          bg-gradient-to-r 
-          p-[6px] 
-          from-[#6EE7B7] via-[#3B82F6] to-[#9333EA]"
-          '
-          src="./src/assets/photo.png"
+      <div className="relative mr-20 shrink-0">
+        <div
+          aria-hidden="true"
+          className="
+            absolute
+            -inset-2
+            rounded-full
+            bg-halo-ring
+            opacity-60
+            blur-2xl
+            transition-opacity
+            duration-300
+            motion-safe:animate-halo-glow
+            group-hover:opacity-90
+            "
         />
+        <div className="
+          relative
+          overflow-hidden
+          rounded-full
+          p-[6px]
+          transition-transform
+          duration-300
+          motion-safe:group-hover:scale-105
+          ">
+          <div
+            aria-hidden="true"
+            className="
+              absolute
+              inset-0
+              bg-halo-ring
+              motion-safe:animate-halo-spin
+              "
+          />
+          <img
+            className="
+              relative
+              block
+              rounded-full
+              "
+            src="./src/assets/photo.png"
+            alt={`Foto de perfil de ${props.realname}`}
+          />
+        </div>
       </div>
 
-      <div className='avatar__texts text-center justify-between'>
+      <div className="text-center justify-between">
 
-        <div className='text__title'>
+        <div>
           <h1>{props.nickname}</h1>
         </div>
 
-        <div className='text__name mt-3'>
+        <div className="mt-3">
           <h2>{props.realname}</h2>
         </div>
 
-        <div className='text__follow'>
-          <button className='w-80 mt-5'>
+        <div>
+          <button className="w-80 mt-5">
             Follow
           </button>
         </div>
